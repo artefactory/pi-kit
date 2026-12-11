@@ -64,7 +64,7 @@ fi
 # 2. packages
 mkdir -p "$SETTINGS_DIR"
 [ -f "$SETTINGS" ] || echo '{}' > "$SETTINGS"
-installed="$(jq -r '.packages[]? | if type=="object" then .source else . end' "$SETTINGS")"
+installed="$(jq -r '[ (.packages[]? | if type=="object" then .source else . end), ((.extensions // [])[] | sub("^[+-]"; "")) ] | .[]' "$SETTINGS")"
 grep -v '^[[:space:]]*#' "${kit_dir}/packages.txt" | grep -v '^[[:space:]]*$' | while IFS= read -r src; do
   if printf '%s\n' "$installed" | grep -qxF "$src"; then
     log "already configured: $src"
@@ -79,6 +79,13 @@ else
   log "installing $KIT_SOURCE"
   run pi install "$KIT_SOURCE"
 fi
+
+# pi-artefact-tui replaces other TUI extensions: warn on known conflicts (non-destructive).
+for conflict in npm:pi-zentui npm:pi-open-tui; do
+  if printf '%s\n' "$installed" | grep -qxF "$conflict"; then
+    log "warning: $conflict conflicts with pi-artefact-tui; remove it with: pi remove $conflict"
+  fi
+done
 
 # 3. settings: defaults.json * existing -> existing keys win, missing keys are added.
 if [ "$dry_run" = true ]; then
