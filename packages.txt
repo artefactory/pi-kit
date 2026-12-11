@@ -5,3 +5,4 @@ git:github.com/EveryInc/compound-engineering-plugin
 git:git@github.com:artefactory/pi-subagent-manager
 git:git@github.com:artefactory/pi-litellm
 git:git@github.com:artefactory/pi-ask-user-question
+git:git@github.com:artefactory/pi-artefact-tui

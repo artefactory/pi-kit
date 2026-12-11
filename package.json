@@ -1,6 +1,6 @@
 {
   "name": "@artefactory/pi-kit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Artefactory default setup for pi: shared extensions, skills, prompts, themes and base settings.",
   "private": true,
   "type": "module",
